@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Current Exchange Rates | SyncRate{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div class="card-header">
+        <h1 class="card-title">Convert Currency</h1>
+        <p class="card-subtitle">Get real-time exchange rates instantly</p>
+    </div>
+
+    <!-- For demo/JS version, we assume action to a convert route or handle via JS. Defaulting to form POST -->
+    <form action="{{ url_for('convert') if 'convert' in request.endpoint else '#' }}" method="POST" id="converter-form">
+        <div class="form-group">
+            <label for="amount" class="form-label">Amount</label>
+            <input type="number" step="0.01" min="0" id="amount" name="amount" class="form-control" placeholder="Enter amount" value="{{ amount if amount else '1.00' }}" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+                <label for="source_currency" class="form-label">From</label>
+                <select id="source_currency" name="source_currency" class="form-select" required>
+                    <option value="USD" {% if source_currency == 'USD' %}selected{% endif %}>🇺🇸 USD - US Dollar</option>
+                    <option value="EUR" {% if source_currency == 'EUR' %}selected{% endif %}>🇪🇺 EUR - Euro</option>
+                    <option value="GBP" {% if source_currency == 'GBP' %}selected{% endif %}>🇬🇧 GBP - British Pound</option>
+                    <option value="INR" {% if source_currency == 'INR' %}selected{% endif %}>🇮🇳 INR - Indian Rupee</option>
+                    <option value="JPY" {% if source_currency == 'JPY' %}selected{% endif %}>🇯🇵 JPY - Japanese Yen</option>
+                </select>
+            </div>
+
+            <button type="button" class="swap-btn" id="swap-currencies" title="Swap Currencies">
+                <i data-feather="refresh-cw"></i>
+            </button>
+
+            <div class="form-group" style="flex: 1;">
+                <label for="target_currency" class="form-label">To</label>
+                <select id="target_currency" name="target_currency" class="form-select" required>
+                    <option value="INR" {% if target_currency == 'INR' %}selected{% endif %}>🇮🇳 INR - Indian Rupee</option>
+                    <option value="USD" {% if target_currency == 'USD' %}selected{% endif %}>🇺🇸 USD - US Dollar</option>
+                    <option value="EUR" {% if target_currency == 'EUR' %}selected{% endif %}>🇪🇺 EUR - Euro</option>
+                    <option value="GBP" {% if target_currency == 'GBP' %}selected{% endif %}>🇬🇧 GBP - British Pound</option>
+                    <option value="JPY" {% if target_currency == 'JPY' %}selected{% endif %}>🇯🇵 JPY - Japanese Yen</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-4">Convert</button>
+    </form>
+
+    <!-- Result Display -->
+    {% if converted_amount %}
+    <div class="result-box active">
+        <p class="result-rate mb-1">{{ amount }} {{ source_currency }} =</p>
+        <h2 class="result-amount">{{ converted_amount }} {{ target_currency }}</h2>
+        <p class="result-rate mt-2">1 {{ source_currency }} = {{ rate }} {{ target_currency }}</p>
+        <p class="text-sm text-muted mt-2" style="font-size: 0.8rem;">Mid-market rate • Last updated just now</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // JS functionality to swap currencies
+    document.getElementById('swap-currencies').addEventListener('click', function() {
+        const sourceSelect = document.getElementById('source_currency');
+        const targetSelect = document.getElementById('target_currency');
+        
+        const temp = sourceSelect.value;
+        sourceSelect.value = targetSelect.value;
+        targetSelect.value = temp;
+    });
+</script>
+{% endblock %}

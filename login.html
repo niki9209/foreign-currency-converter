@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In | SyncRate{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div class="card-header">
+        <h1 class="card-title">Welcome Back</h1>
+        <p class="card-subtitle">Sign in to access your history and profile.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} mb-4" style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid var(--danger); padding: 1rem; border-radius: 8px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="example@email.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Sign In</button>
+        
+        <p class="text-center mt-4 text-muted">
+            Don't have an account? <a href="{{ url_for('register') }}" class="link">Create one here</a>.
+        </p>
+    </form>
+</div>
+{% endblock %}

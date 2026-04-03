@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Conversion History | SyncRate{% endblock %}
+
+{% block content %}
+<div class="glass-card wide">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <div>
+            <h1 class="card-title" style="text-align: left;">Your Recent Conversions</h1>
+            <p class="card-subtitle" style="text-align: left;">Track your exchange activity.</p>
+        </div>
+        <a href="{{ url_for('index') }}" class="btn btn-primary" style="width: auto; padding: 0.6rem 1.2rem; font-size: 0.95rem;">
+            <i data-feather="plus" style="width: 16px; height: 16px; margin-right: 5px; vertical-align: middle;"></i> New Conversion
+        </a>
+    </div>
+
+    <div class="table-container">
+        <table class="glass-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Amount</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Converted</th>
+                    <th>Rate Applied</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if history %}
+                    {% for record in history %}
+                    <tr>
+                        <td style="color: var(--text-muted); font-size: 0.9rem;">{{ record.timestamp.strftime('%Y-%m-%d %H:%M') if record.timestamp else '' }}</td>
+                        <td style="font-weight: 500;">{{ record.amount }}</td>
+                        <td>{{ record.source_currency }}</td>
+                        <td>{{ record.target_currency }}</td>
+                        <td style="color: var(--success); font-weight: 600;">+{{ record.converted_amount }}</td>
+                        <td style="color: var(--text-muted); font-size: 0.9rem;">{{ record.rate }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted" style="padding: 2rem;">
+                            No conversions found. <a href="{{ url_for('index') }}" class="link">Make your first conversion!</a>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
